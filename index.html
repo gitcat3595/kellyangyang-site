@@ -1,81 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kelly Yanagisawa</title>
-<meta name="description" content="Small tools, built to be useful on their own.">
-<meta name="theme-color" content="#101010">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23D7003A'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%231E50A2'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%23E6B422'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%23F2EFE6'/%3E%3C/svg%3E">
+<title>Kelly Yanagisawa — kellyangyang.com</title>
+<meta name="description" content="シンガポール在住。Allerise CEO。赤ペンジャーナリング／Life Alignment。思考を整理し、行動につなげる。">
+<meta name="theme-color" content="#FFD400">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFD400'/%3E%3Crect y='20' width='32' height='12' fill='%230047AB'/%3E%3C/svg%3E">
 <style>
 :root{
-  --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
-  --bg:#101010;--fg:#F2EFE6;--fg-2:#b8b4a6;--fg-3:#7d7a6e;
-  --line:rgba(242,239,230,.14);--line-2:rgba(242,239,230,.34);
-  --iro-1:#D7003A;--iro-2:#E6B422;--iro-3:#007B43;--iro-4:#1E50A2;--iro-5:#7058A3;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --yellow:#FFD400;--pale:#FFF6D6;--blue:#0047AB;--deep:#002E6E;
+  --ink:#111;--grey:#555;--line:#E5E5E5;
+  --sans:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:light){
-  :root{--bg:#FAF7F0;--fg:#141310;--fg-2:#57534a;--fg-3:#8a8578;
-        --line:rgba(20,19,16,.14);--line-2:rgba(20,19,16,.36)}
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:var(--bg);color:var(--fg);
-  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;line-height:1.5}
-.strip{display:flex;height:5px}
-.strip i{flex:1;transform-origin:left;animation:grow .7s var(--ease) both}
-.strip i:nth-child(2){animation-delay:.06s}.strip i:nth-child(3){animation-delay:.12s}
-.strip i:nth-child(4){animation-delay:.18s}.strip i:nth-child(5){animation-delay:.24s}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:72px 24px 56px;
-  display:grid;grid-template-columns:1fr;gap:40px;align-content:center}
-.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--fg-3);display:flex;align-items:center;gap:12px}
-.eyebrow::after{content:"";height:1px;flex:1;background:var(--line)}
-h1{font-size:clamp(44px,9vw,84px);font-weight:640;letter-spacing:-.032em;line-height:.98;margin-top:20px}
-h1 .thin{font-weight:300;color:var(--fg-2)}
-.lede{margin-top:20px;font-size:17px;color:var(--fg-2);max-width:34ch}
-.blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:520px}
-.blocks i{aspect-ratio:1;border-radius:2px;display:block;transition:transform .24s var(--ease)}
-.blocks i:hover{transform:translateY(-6px)}
-nav{display:flex;gap:10px;flex-wrap:wrap}
-a.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;
-  border:1px solid var(--line-2);border-radius:2px;text-decoration:none;color:var(--fg);
-  font-size:14px;font-weight:560;transition:background-color .16s,color .16s,transform .16s var(--ease)}
-a.btn .arr{transition:transform .16s var(--ease)}
-a.btn:hover{background:var(--fg);color:var(--bg);transform:translateY(-2px)}
-a.btn:hover .arr{transform:translateX(3px)}
-a.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-footer{border-top:1px solid var(--line);padding:20px 24px;
-  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--fg-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  max-width:880px;width:100%;margin:0 auto}
-@media (prefers-reduced-motion:reduce){
-  .strip i{animation:none}.blocks i,a.btn,a.btn .arr{transition:none}
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:.06em;text-decoration:none;font-size:17px}
+.logo span{color:var(--blue)}
+nav.desk{display:flex;gap:28px}
+nav.desk a{text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.1em}
+nav.desk a:hover{color:var(--blue)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger i{display:block;height:3px;background:var(--ink);margin:7px 8px}
+nav.mob{display:none;border-top:1px solid var(--line);padding:12px 24px 20px}
+nav.mob a{display:block;padding:10px 0;text-decoration:none;font-weight:700;letter-spacing:.1em;font-size:14px}
+nav.mob.open{display:block}
+@media(max-width:760px){nav.desk{display:none}.burger{display:block}}
+.hero{background:var(--yellow);padding:110px 0 100px;text-align:center}
+.hero .label{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,8vw,76px);font-weight:900;letter-spacing:.04em;line-height:1.25;margin:24px 0 8px}
+.hero h1 .blue{color:var(--blue)}
+.hero p{font-size:clamp(15px,2.4vw,19px);font-weight:700;letter-spacing:.12em}
+.hero .sub{margin-top:28px;font-weight:400;letter-spacing:.04em;color:#333}
+.btns{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 40px;border-radius:4px;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:14px;transition:transform .18s,background-color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--deep)}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.yellow{background:var(--yellow);color:var(--ink)}
+section{padding:100px 0}
+section.pale{background:var(--pale)}
+section.blue{background:var(--blue);color:#fff}
+h2{text-align:center;font-size:clamp(28px,5vw,42px);font-weight:900;letter-spacing:.14em;line-height:1.4}
+h2 .en{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--blue);margin-bottom:14px;text-transform:uppercase}
+section.blue h2 .en{color:var(--yellow)}
+.lead{text-align:center;max-width:640px;margin:36px auto 0;color:var(--grey);font-size:16px}
+section.blue .lead{color:#DCE8FA}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:40px 32px}
+.card .no{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--blue);font-weight:700}
+.card h3{font-size:21px;font-weight:900;letter-spacing:.06em;margin:14px 0 12px;line-height:1.5}
+.card p{color:var(--grey);font-size:15px}
+.card a.more{display:inline-block;margin-top:22px;font-weight:800;font-size:13px;letter-spacing:.1em;color:var(--blue);text-decoration:none;border-bottom:3px solid var(--yellow);padding-bottom:2px}
+.profile{max-width:720px;margin:56px auto 0;font-size:16px}
+.profile p+p{margin-top:24px}
+.profile strong{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.media{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:56px}
+.media a{border:2px solid var(--ink);border-radius:4px;padding:18px 34px;text-decoration:none;font-weight:800;letter-spacing:.08em;background:#fff;transition:background-color .18s,color .18s}
+.media a:hover{background:var(--ink);color:#fff}
+.media a small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.14em;color:var(--grey);margin-top:4px}
+.media a:hover small{color:#ccc}
+footer{background:var(--deep);color:#fff;padding:64px 0 40px;text-align:center}
+footer .flogo{font-size:22px;font-weight:900;letter-spacing:.08em}
+footer .flogo span{color:var(--yellow)}
+footer p{color:#B9CDEA;font-size:13px;margin-top:16px;letter-spacing:.1em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<div class="strip" aria-hidden="true">
-  <i style="background:var(--iro-1)"></i><i style="background:var(--iro-2)"></i>
-  <i style="background:var(--iro-3)"></i><i style="background:var(--iro-4)"></i>
-  <i style="background:var(--iro-5)"></i>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">Kelly <span>Yanagisawa</span></a>
+    <nav class="desk">
+      <a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#writing">WRITING</a><a href="/apps/">APPS</a><a href="#media">MEDIA</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mob" id="mob">
+    <a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#writing">WRITING</a><a href="/apps/">APPS</a><a href="#media">MEDIA</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="label">Singapore — Tokyo</p>
+    <h1>思考を整理し、<br><span class="blue">行動につなげる。</span></h1>
+    <p>KELLY YANAGISAWA</p>
+    <p class="sub">シンガポール在住。Allerise CEO。赤ペンジャーナリング創始者。</p>
+    <div class="btns">
+      <a class="btn blue" href="#work">仕事を見る</a>
+      <a class="btn white" href="https://note.com/kelly_note" target="_blank" rel="noopener">noteを読む</a>
+    </div>
+  </div>
 </div>
-<main>
-  <div>
-    <span class="eyebrow">Singapore — Tokyo</span>
-    <h1>Kelly<br><span class="thin">Yanagisawa</span></h1>
-    <p class="lede">Small tools, built to be useful on their own.</p>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="en">About</span>シンガポールで、一馬力。</h2>
+    <div class="profile">
+      <p>柳澤典子（Kelly Yanagisawa）。シンガポールを拠点に、<strong>Allerise</strong> のCEOとして、抹茶をはじめとする日本のお茶の海外展開と、法人向け研修・事業開発の伴走をしています。</p>
+      <p>自分の思考を赤ペンで分解し、行動に変えるメソッド「<strong>赤ペンジャーナリング</strong>」と、人生を5つの領域で見る「<strong>Life Alignment</strong>」を提唱。組織と人に頼れないフェーズにいる人が、自分を責めずに進めるための仕組みを作っています。</p>
+      <p>モビリティとフレキシビリティを高く生きること。必要なときに、子どものそばにいること。それがすべての前提です。</p>
+    </div>
   </div>
-  <div class="blocks" aria-hidden="true">
-    <i style="background:var(--iro-1)"></i><i style="background:var(--iro-2)"></i>
-    <i style="background:var(--iro-3)"></i><i style="background:var(--iro-4)"></i>
-    <i style="background:var(--iro-5)"></i>
+</section>
+
+<section id="work" class="pale">
+  <div class="wrap">
+    <h2><span class="en">Work</span>やっていること</h2>
+    <div class="cards">
+      <div class="card">
+        <p class="no">01</p>
+        <h3>赤ペン思考整理<br>法人研修・伴走</h3>
+        <p>思考を分解して課題を小さくし、行動に変える。リーダー育成と事業開発の伴走を、研修と個別セッションで行っています。</p>
+      </div>
+      <div class="card">
+        <p class="no">02</p>
+        <h3>Life Alignment</h3>
+        <p>健康／人間関係／お金／やりたいこと／やるべきこと。人生の現在地を5領域で見るためのフレームワークとツール。</p>
+        <a class="more" href="https://lifealignment.net" target="_blank" rel="noopener">lifealignment.net →</a>
+      </div>
+      <div class="card">
+        <p class="no">03</p>
+        <h3>日本のお茶を、世界へ</h3>
+        <p>抹茶・ほうじ茶・日本茶の海外展開支援と、五感で味わうティーセッション。シンガポールから世界へ。</p>
+      </div>
+    </div>
   </div>
-  <nav><a class="btn" href="/apps/">Apps <span class="arr" aria-hidden="true">→</span></a></nav>
-</main>
-<footer><span>Kelly Yanagisawa</span><span>kellyangyang.com</span></footer>
+</section>
+
+<section id="writing" class="blue">
+  <div class="wrap">
+    <h2><span class="en">Writing</span>書くこと</h2>
+    <p class="lead">noteで、シンガポールでの一馬力の生活と仕事、思考整理の実践を書いています。有料記事とメンバーシップはこちらから。</p>
+    <div class="btns">
+      <a class="btn yellow" href="https://note.com/kelly_note" target="_blank" rel="noopener">note — kelly_note</a>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <h2><span class="en">Apps</span>小さな道具たち</h2>
+    <p class="lead">自分で使うために作った、小さくて単体で役に立つツール置き場。</p>
+    <div class="btns">
+      <a class="btn blue" href="/apps/">Appsを見る</a>
+    </div>
+  </div>
+</section>
+
+<section id="media" class="pale">
+  <div class="wrap">
+    <h2><span class="en">Media &amp; Platforms</span>発信先</h2>
+    <div class="media">
+      <a href="https://note.com/kelly_note" target="_blank" rel="noopener">note<small>kelly_note</small></a>
+      <a href="https://x.com/kellyangyang" target="_blank" rel="noopener">X<small>@kellyangyang</small></a>
+      <a href="https://sg.linkedin.com/in/kellyanagisawa" target="_blank" rel="noopener">LinkedIn<small>Noriko Kelly Yanagisawa</small></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="flogo">Kelly <span>Yanagisawa</span></p>
+    <p>kellyangyang.com — Singapore</p>
+  </div>
+</footer>
+
+<script>
+var b=document.getElementById('burger'),m=document.getElementById('mob');
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});
+</script>
 </body>
 </html>
